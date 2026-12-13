@@ -10,7 +10,7 @@ The thesis links open in the site's PDF viewer, and the development dependencies
 
 ### Changed
 
-- Development dependencies: filelock 4.3.2 (this closes the open filelock security alerts), numpy 2.5.5, onnxruntime 1.32.0, pytest 9.2.0, ruff 0.17.6. The site's vendored transformers.js is 4.3.2, and CI uses setup-uv 10.3.3.
+- Development dependencies: filelock 4.3.2 (this closes the open filelock security alerts), numpy 2.5.5, onnxruntime 1.32.0, pytest 9.2.0, ruff 0.17.6. The site's vendored transformers.js is 4.3.2, and CI uses setup-uv 10.4.0.
 - `pyproject.toml` no longer shortens the two-week release window for certifi and filelock, since both have passed it.
 - Every link to the thesis (README, support page, issue form, citation) opens it in the site's PDF viewer instead of GitHub's file view.
 
