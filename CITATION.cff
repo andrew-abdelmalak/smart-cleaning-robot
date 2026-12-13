@@ -6,8 +6,8 @@ type: software
 authors:
   - family-names: "Abdelmalak"
     given-names: "Andrew Khalil Samuel"
-version: "1.4.0"
-date-released: "2026-10-25"
+version: "1.4.1"
+date-released: "2026-12-13"
 license: "MIT"
 repository-code: "https://github.com/andrew-abdelmalak/smart-cleaning-robot"
 keywords:

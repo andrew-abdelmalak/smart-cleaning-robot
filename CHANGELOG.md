@@ -4,13 +4,20 @@ I record all notable changes to this project here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-13
+
+The thesis links open in the site's PDF viewer, and the development dependencies and the setup-uv action are updated. The firmware is unchanged.
+
 ### Changed
 
+- Development dependencies: filelock 4.3.2 (this closes the open filelock security alerts), numpy 2.5.5, onnxruntime 1.32.0, pytest 9.2.0, ruff 0.17.6. The site's vendored transformers.js is 4.3.2, and CI uses setup-uv 10.3.3.
+- `pyproject.toml` no longer shortens the two-week release window for certifi and filelock, since both have passed it.
 - Every link to the thesis (README, support page, issue form, citation) opens it in the site's PDF viewer instead of GitHub's file view.
 
 ### Fixed
 
 - "Read the thesis" opens the PDF at its first page. Before, a returning visitor got the page the viewer last showed them, since PDF.js remembers it.
+- The link test also runs from a source archive that has no `.git` folder.
 
 ## [1.4.0] - 2026-10-25
 
@@ -145,7 +152,8 @@ The firmware as I submitted it with the bachelor thesis (June 2025), published o
 - MicroPython firmware for the Raspberry Pi Pico W: BLE remote control, ultrasonic obstacle avoidance, wheel-encoder odometry, and feed-forward plus PID motion control.
 - Thesis PDF, README, a lint workflow, and the MIT license.
 
-[Unreleased]: https://github.com/andrew-abdelmalak/smart-cleaning-robot/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/andrew-abdelmalak/smart-cleaning-robot/compare/v1.4.1...HEAD
+[1.4.1]: https://github.com/andrew-abdelmalak/smart-cleaning-robot/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/andrew-abdelmalak/smart-cleaning-robot/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/andrew-abdelmalak/smart-cleaning-robot/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/andrew-abdelmalak/smart-cleaning-robot/compare/v1.1.1...v1.2.0
