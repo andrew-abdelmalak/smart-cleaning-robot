@@ -17,10 +17,10 @@
     },
     {
       "package": "@huggingface/transformers",
-      "version": "4.3.1",
+      "version": "4.3.2",
       "file": "dist/transformers.min.js",
       "path": "transformers/transformers.min.js",
-      "sha256": "8d6716d9086f57c30a4bf367dba61b887593573c770c454465e8019b2703e743"
+      "sha256": "8b5a3171f8876bab2b1820a7d65eb87628e3d30bb5ea85b9dd398e76eb34decb"
     },
     {
       "package": "onnxruntime-web",
