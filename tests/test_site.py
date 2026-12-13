@@ -100,13 +100,23 @@ def test_links_into_the_repository_exist() -> None:
     """Relative links in Markdown, and links to this repo's files, all resolve."""
     import subprocess
 
-    tracked = subprocess.run(
-        ["git", "ls-files", "*.md", "*.html", "*.cff"],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout.split()
+    patterns = ("*.md", "*.html", "*.cff")
+    if (ROOT / ".git").exists():
+        tracked = subprocess.run(
+            ["git", "ls-files", *patterns],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.split()
+    else:  # a source tarball (git archive) has no .git
+        skip = {".venv", "node_modules", ".git"}
+        tracked = [
+            str(p.relative_to(ROOT))
+            for pat in patterns
+            for p in ROOT.rglob(pat)
+            if not skip & set(p.relative_to(ROOT).parts)
+        ]
     repo = r"github\.com/andrew-abdelmalak/smart-cleaning-robot/(?:blob|tree|raw)/main/"
     broken = []
     for name in tracked:
