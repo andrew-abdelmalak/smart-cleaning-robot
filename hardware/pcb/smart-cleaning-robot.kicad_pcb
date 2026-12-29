@@ -2752,7 +2752,7 @@
 			(uuid "9a26d39b-be09-4cf7-9dd6-67df54f17b2d")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/Andrew/Downloads/DCDC_StepDown_LM2596/Packages3D/YAAJ_DCDC_StepDown_LM2596/YAAJ_DCDC_StepDown_LM2596_cp.wrl"
+		(model "${KIPRJMOD}/models/YAAJ_DCDC_StepDown_LM2596_cp.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3571,7 +3571,7 @@
 			(uuid "4c82dfcc-9be7-4edb-a09a-10745f89a8af")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/Andrew/Downloads/New folder/Raspberry_Pi_Pico_W_Kicad_Files-main/Raspberry_Pi_Pico_W_Kicad_Files-main/RPi Pico W w_headers.step"
+		(model "${KIPRJMOD}/models/RPi Pico W w_headers.step"
 			(offset
 				(xyz -10.5 -25.5 10)
 			)
