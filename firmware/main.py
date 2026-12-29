@@ -137,6 +137,8 @@ last_ble_command = ""
 ble_connected = False
 
 # Safety & feedback
+button_pressed = False
+button_changed_at = None
 forward_blocked = False
 led_state = "OFF"
 last_led_toggle = 0
@@ -556,25 +558,29 @@ class BLEUART:
 def read_command() -> str:
     """Return the next command from BLE or the button.
 
-    A button press (active low, 50 ms debounce) maps to CLEAN and blocks
-    until release, so one press gives one command.
+    Debounce both edges for 50 ms without blocking the control loop.
+    Only the press (active low) emits CLEAN.
 
     Returns:
         The command string, or "" when there is none.
     """
-    global last_ble_command
+    global last_ble_command, button_pressed, button_changed_at
 
     command = ""
     if ble_connected and last_ble_command:
         command = last_ble_command
         last_ble_command = ""
 
-    if button.value() == 0:
-        time.sleep_ms(50)
-        if button.value() == 0:
-            command = "CLEAN"
-            while button.value() == 0:
-                time.sleep_ms(10)
+    pressed = button.value() == 0
+    if pressed == button_pressed:
+        button_changed_at = None
+    elif button_changed_at is None:
+        button_changed_at = time.ticks_ms()
+    elif time.ticks_diff(time.ticks_ms(), button_changed_at) >= 50:
+        button_pressed = pressed
+        button_changed_at = None
+        if pressed:
+            return "CLEAN"
     return command
 
 

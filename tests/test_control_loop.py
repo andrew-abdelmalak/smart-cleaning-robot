@@ -69,10 +69,40 @@ def test_button_press_toggles_autonomous_mode(robot, run_loop):
         16,
         {
             10: lambda: robot.button.value(0),
-            12: lambda: robot.button.value(1),
+            15: lambda: robot.button.value(1),
         },
     )
     assert robot.autonomous_mode
+
+
+def test_button_rearms_only_after_stable_release(robot, run_loop):
+    run_loop(
+        40,
+        {
+            10: lambda: robot.button.value(0),
+            16: lambda: robot.button.value(1),
+            17: lambda: robot.button.value(0),
+            23: lambda: robot.button.value(1),
+        },
+    )
+    assert robot.autonomous_mode
+    run_loop(12, {1: lambda: robot.button.value(0)})
+    assert not robot.autonomous_mode
+    assert motors_stopped(robot)
+
+
+def test_held_button_stops_motion_before_release_and_does_not_restart(robot, run_loop):
+    def press():
+        assert not motors_stopped(robot)
+        robot.button.value(0)
+
+    def check_stopped():
+        assert motors_stopped(robot)
+        assert robot.manual_command is None
+        assert not robot.autonomous_mode
+
+    run_loop(100, {10: "FORWARD", 15: press, 21: check_stopped})
+    check_stopped()
 
 
 def test_clean_while_moving_is_an_emergency_stop(robot, run_loop):

@@ -93,6 +93,8 @@ The feed-forward model is `PWM = kS + kV × speed`, fitted per wheel (left: kS 2
 
 The KiCad project for the board, the SolidWorks files for the printed parts, and their drawings are in [`hardware/`](hardware/). The thesis has the full bill of materials (Appendix A).
 
+For the optional KiCad 3D preview, place `YAAJ_DCDC_StepDown_LM2596_cp.wrl` and `RPi Pico W w_headers.step` in `hardware/pcb/models/`. These third-party models are not included. The electrical layout works without them.
+
 ## Getting started
 
 You need a Raspberry Pi Pico W with [MicroPython for the Pico W](https://micropython.org/download/RPI_PICO_W/) (the robot ran v1.25.0, from April 2025), [`mpremote`](https://docs.micropython.org/en/latest/reference/mpremote.html), and a phone with [nRF Toolbox](https://www.nordicsemi.com/Products/Development-tools/nrf-toolbox) or another BLE UART app.
@@ -123,7 +125,7 @@ Send these as text over the Nordic UART Service (writes go to RX characteristic 
 | `FAN` | Toggle the suction fan (only while stopped) |
 | `HORN` | Toggle the horn. Also silences the obstacle alarm |
 
-The push button does the same as `CLEAN`. Losing the BLE connection stops the robot.
+The push button sends `CLEAN` once after a stable 50 ms press. It stops a moving robot without waiting for release. Release it for at least 50 ms before pressing again. Losing the BLE connection stops the robot.
 
 | Status LED | Meaning |
 |---|---|
